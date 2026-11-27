@@ -3,3 +3,41 @@
 
 # 처리 중 내려받은 캡처 사진 (가족 기록)
 tools/_inbox/
+
+# D-195 (2026-11-27) work photos/videos/audio stay on the PC in C:projects_작업중 — only the app folders below may add new ones
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.heic
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+!assets/**/*.jpg
+!assets/**/*.jpeg
+!assets/**/*.png
+!assets/**/*.webp
+!assets/**/*.gif
+!assets/**/*.heic
+!assets/**/*.mp4
+!assets/**/*.mov
+!assets/**/*.webm
+!assets/**/*.wav
+!assets/**/*.mp3
+!assets/**/*.m4a
+!fishmap/**/*.jpg
+!fishmap/**/*.jpeg
+!fishmap/**/*.png
+!fishmap/**/*.webp
+!fishmap/**/*.gif
+!fishmap/**/*.heic
+!fishmap/**/*.mp4
+!fishmap/**/*.mov
+!fishmap/**/*.webm
+!fishmap/**/*.wav
+!fishmap/**/*.mp3
+!fishmap/**/*.m4a
