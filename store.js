@@ -467,6 +467,24 @@
     dropPhoto: dropPhoto,
     ask: ask,
     waiting: waiting,
+    // 도쿄여행(tokyo-trip) 저장소 읽기만: 🎌 학습용돈(jp 문서 allow 합)·원래 여행 용돈(ledger kid1·kid2 plan) — 이름으로 묶음
+    tokyoAllow: async function () {
+      if (!sb) return null;
+      var r = await sb.from('tokyo_docs').select('col,id,data').in('col', ['jp', 'ledger']);
+      if (r.error || !r.data) return null;
+      var out = {};
+      r.data.forEach(function (x) {
+        var d = x.data || {};
+        if (x.col === 'jp' && d.who) {
+          var o = out[d.who] = out[d.who] || { learn: 0, base: 0 };
+          o.learn = (d.allow || []).reduce(function (m, a) { return m + (Number(a.yen) || 0); }, 0);
+        } else if (x.col === 'ledger' && d.kid) {
+          var o2 = out[d.kid] = out[d.kid] || { learn: 0, base: 0 };
+          o2.base = Number(d.plan) || 0;
+        }
+      });
+      return out;
+    },
     reset: async function (doc) {
       if (!sb) return;
       var r = await sb.from('family_state')
