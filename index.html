@@ -1221,14 +1221,6 @@ input,button,textarea,select{font-family:inherit;}
             <span>👑 부모님께 {{ alFromParent }}원</span><span>🧧 다른 어른들께 {{ alFromOther }}원</span>
           </div>
         </div>
-        <sc-if value="{{ tkShow }}" hint-placeholder-val="{{ false }}">
-          <a href="https://bravo8workroom-hash.github.io/tokyo-trip/study.html#msn" style="display:block;text-decoration:none;color:inherit;background:var(--card,#fff);border:1px solid var(--line,#EFE4CF);border-radius:20px;padding:16px;text-align:center;">
-            <div style="font-size:13px;font-weight:700;color:var(--sub,#8A8177);">🎌 일본여행 학습용돈</div>
-            <div style="font-family:Gaegu;font-size:32px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;">{{ tkLearn }}</div>
-            <div style="font-size:12px;font-weight:700;color:var(--sub,#8A8177);margin-top:4px;word-break:keep-all;font-variant-numeric:tabular-nums;">여행 용돈 합계 {{ tkTotal }} · 원래 용돈 {{ tkBase }} + 학습용돈</div>
-            <div style="font-size:12px;color:var(--sub,#8A8177);margin-top:4px;">일본어 미션 하러 가기 →</div>
-          </a>
-        </sc-if>
         <div style="background:var(--card,#fff);border:1px solid var(--line,#EFE4CF);border-radius:20px;padding:16px;">
           <div style="display:flex;gap:8px;margin-bottom:8px;">
             <button onClick="{{ alSetIn }}" style="flex:1;background:{{ alInBg }};color:{{ alInFg }};border:1px solid var(--line,#eee);border-radius:12px;padding:10px;font-size:13px;font-weight:800;cursor:pointer;">🧧 어른들께 받음 +</button>
@@ -2624,8 +2616,6 @@ class Component extends DCLogic {
       onRemote:doc=>this.setState({data:doc})   // 다른 가족이 바꾸면 화면이 따라 바뀐다
     }).then(data=>{
       if(!data||!data.profiles)data=this.seed();
-      // 도쿄여행 🎌 학습용돈 — 읽기만(실패하면 칸 숨김)
-      if(window.FamilyStore.tokyoAllow)window.FamilyStore.tokyoAllow().then(t=>{if(t)this.setState({tkAllow:t});}).catch(()=>{});
       if(!data.fixed){const s=this.seed();data.fixed=s.fixed;data.fixedPaid=s.fixedPaid;}
       if(!data.trades)data.trades=this.seed().trades;
       if(!data.err)data.err=this.seed().err;
@@ -4062,9 +4052,6 @@ class Component extends DCLogic {
       V.alBal=W(myAl.reduce((s2,x)=>s2+(x.ty==='in'?x.a:-x.a),0));
       V.alFromParent=W(myAl.filter(x=>x.ty==='in'&&x.src!=='other').reduce((s2,x)=>s2+x.a,0));
       V.alFromOther=W(myAl.filter(x=>x.ty==='in'&&x.src==='other').reduce((s2,x)=>s2+x.a,0));
-      // 🎌 도쿄여행 학습용돈(엔) — 원화 지갑과 따로 · 이름으로 찾음(소스에 가족 이름 안 씀)
-      const tkA=S.tkAllow||{},tkK=Object.keys(tkA).find(n=>n===u.name)||Object.keys(tkA).find(n=>u.name&&(u.name.indexOf(n)>=0||n.indexOf(u.name)>=0)),tk=tkK?tkA[tkK]:null;
-      V.tkShow=!!tk;V.tkLearn=(tk?tk.learn:0).toLocaleString()+'엔';V.tkBase=(tk?tk.base:0).toLocaleString()+'엔';V.tkTotal=(tk?tk.learn+tk.base:0).toLocaleString()+'엔';
       const alTy=f.alType||'in';
       V.alMemoPh=alTy==='in'?'누구에게? (예: 할머니 세뱃돈)':'내용 (예: 떡볶이)';
       V.alInBg=alTy==='in'?sk.ac:sk.card;V.alInFg=alTy==='in'?sk.on:sk.sub;V.alOutBg=alTy==='out'?sk.ac:sk.card;V.alOutFg=alTy==='out'?sk.on:sk.sub;
