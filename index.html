@@ -105,10 +105,10 @@ input,button,textarea,select{font-family:inherit;}
 </sc-if>
 
 <sc-if value="{{ hasUser }}" hint-placeholder-val="{{ false }}">
-  <div style="display:flex;align-items:center;gap:10px;padding:16px 16px 10px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 16px 10px;">
     <sc-if value="{{ uHasPhoto }}" hint-placeholder-val="{{ false }}"><div style="width:42px;height:42px;border-radius:50%;background-image:url('{{ uPhoto }}');background-size:cover;background-position:center;"></div></sc-if>
     <sc-if value="{{ uNoPhoto }}" hint-placeholder-val="{{ true }}"><div style="width:42px;height:42px;border-radius:50%;background:var(--soft,#F7EAD2);display:flex;align-items:center;justify-content:center;font-size:22px;">{{ uEmoji }}</div></sc-if>
-    <div style="flex:1;">
+    <div style="flex:1;min-width:120px;">
       <div style="font-size:16px;font-weight:800;">안녕, {{ uName }}!</div>
       <div style="font-size:12px;color:var(--sub,#8A8177);">{{ todayLabel }}</div>
     </div>
@@ -131,6 +131,7 @@ input,button,textarea,select{font-family:inherit;}
     <sc-if value="{{ showDiet }}" hint-placeholder-val="{{ true }}">
       <button onClick="{{ goDiet }}" title="다이어트 일기" style="background:var(--card,#fff);border:1px solid var(--line,#EFE4CF);border-radius:99px;width:34px;height:34px;font-size:15px;cursor:pointer;padding:0;">🥗</button>
     </sc-if>
+    <button onClick="{{ goTrip }}" title="12월 도쿄 여행" style="background:var(--card,#fff);border:1px solid var(--line,#EFE4CF);border-radius:99px;width:34px;height:34px;font-size:15px;cursor:pointer;padding:0;">✈️</button>
     <button onClick="{{ logout }}" style="background:var(--card,#fff);border:1px solid var(--line,#EFE4CF);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:700;color:var(--sub,#8A8177);cursor:pointer;">프로필 전환</button>
   </div>
   <sc-if value="{{ hasPings }}" hint-placeholder-val="{{ false }}">
@@ -3258,6 +3259,8 @@ class Component extends DCLogic {
     V.showFishBoard=u.role==='parent';V.goFishBoard=()=>{location.href='https://bravo8workroom.github.io/fishing/';};
     // 카라반 보수 체크리스트도 같은 저장소의 별도 페이지(caravan/)다 — 엄마·아빠방에서만 보인다
     V.showCaravan=u.role==='parent';V.goCaravan=()=>{location.href='caravan/';};
+    // 12월 도쿄 가족여행 페이지(별도 저장소 bravo8workroom-hash/tokyo-trip) — 모든 방에 작은 아이콘 (사장님 12-01)
+    V.goTrip=()=>{location.href='https://bravo8workroom-hash.github.io/tokyo-trip/';};
     // 가계부도 같은 저장소의 별도 페이지(money/)다 — 엄마·아빠방에서만 보인다
     // (아이 용돈기입장으로 가는 V.goMoney 와는 다른 것이라 이름을 goWallet 으로 둔다)
     V.showWallet=u.role==='parent';V.goWallet=()=>this.goWallet();
