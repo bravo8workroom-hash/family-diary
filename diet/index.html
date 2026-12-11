@@ -2937,9 +2937,16 @@ class Component extends DCLogic {
        고르기 모드(shotPick)면 칸을 눌러도 기록 탭으로 안 가고 그날 주사를 켜고 끈다. */
     const shotAll=this.shotList(),shotMap={};shotAll.forEach(x=>shotMap[x.d]=x.n);
     const shotPickOn=!!S.shotPick;
+    /* 🗓 감량기·유지기 플랜 — set.cycle [{k:'maint'|'cut',from,to,shots:[{d,mg}]}] (2026-12-11 사장님 「플랜을 달력에다 해볼까」).
+       칸 바탕만 칠하고(유지기 초록·감량기 주황), 맞을 예정인 날은 mark 한 줄에 📅mg 로 얹는다 — 칸에 새 키를 늘리지 않는다.
+       ⛔ set 안에 둔다(phase 와 같은 자리) — DBK 에 새 키 없음. 주사 실제 기록은 여전히 shots 하나다. */
+    const CYC=(S.set&&S.set.cycle)||[],CYC_BG={maint:'#E3F3E6',cut:'#FFE9D6'},cycShot={};CYC.forEach(p=>(p.shots||[]).forEach(x=>cycShot[x.d]=x.mg));
+    const cycOf=ds=>CYC.find(p=>p.from<=ds&&ds<=p.to)||null;
+    const cycNow=cycOf(this.TODAY),cycNext=Object.keys(cycShot).sort().find(d=>d>=this.TODAY&&!shotMap[d]);
+    const cycLine=cycNow?((cycNow.k==='cut'?'🟠 감량기 ':'🟢 유지기 ')+this.lbl(cycNow.from)+'~'+this.lbl(cycNow.to)+(cycNext?(' · 다음 📅 '+this.lbl(cycNext)+' '+cycShot[cycNext]+'mg'):'')+' · 칸 색 초록=유지기 주황=감량기'):'';
     for(let dd=1;dd<=mdays;dd++){const ds=cy+'-'+pad2(cmn)+'-'+pad2(dd);const sm=this.sums(ds);const al=this.alcoOf(ds);const fut=ds>this.TODAY;const isT=ds===this.TODAY;const shN=shotMap[ds]||0;const sk=this.liftBefore(ds);
       if(sm.kcal>0){mKcal+=sm.kcal;mLogged++;if(al.length){sNo++;mAlco+=al.reduce((a,x)=>a+(+x.kcal||0),0)}else sOk++}
-      calCells.push({num:dd,bg:isT?th.accent:th.chipBg,border:shotPickOn&&shN?'#7C5CE6':isT?th.accent:'transparent',numColor:isT?'#fff':fut?'#D8D5CB':'#5C594E',kcal:sm.kcal>0?fmt(sm.kcal):'',kcalColor:isT?'#fff':th.accent,w:(v=>v!=null&&v!==''?(+v).toFixed(1)+'kg':'')((S.weights[ds]||{}).a),wColor:isT?'#fff':(sk&&sk.n>0)?'#B5B2A6':'#5C594E',mark:(al.length?'🍺':'')+(shN?('💉'+shN):'')+((sk&&sk.n===0)?'🏋':''),wo:woMin(ds)>0?'💪'+fmtT(woMin(ds)):'',woColor:isT?'#fff':th.accent,cursor:fut?'default':'pointer',opacity:fut?.55:1,go:fut?null:shotPickOn?(()=>this.shotToggle(ds)):(()=>this.setState({selDate:ds,tab:'log'}))})}
+      calCells.push({num:dd,bg:isT?th.accent:((p=>p?(CYC_BG[p.k]||th.chipBg):th.chipBg)(cycOf(ds))),border:shotPickOn&&shN?'#7C5CE6':isT?th.accent:'transparent',numColor:isT?'#fff':fut?'#D8D5CB':'#5C594E',kcal:sm.kcal>0?fmt(sm.kcal):'',kcalColor:isT?'#fff':th.accent,w:(v=>v!=null&&v!==''?(+v).toFixed(1)+'kg':'')((S.weights[ds]||{}).a),wColor:isT?'#fff':(sk&&sk.n>0)?'#B5B2A6':'#5C594E',mark:(al.length?'🍺':'')+(shN?('💉'+shN):((ds>=this.TODAY&&cycShot[ds])?('📅'+cycShot[ds]):''))+((sk&&sk.n===0)?'🏋':''),wo:woMin(ds)>0?'💪'+fmtT(woMin(ds)):'',woColor:isT?'#fff':th.accent,cursor:fut?'default':'pointer',opacity:fut?.55:1,go:fut?null:shotPickOn?(()=>this.shotToggle(ds)):(()=>this.setState({selDate:ds,tab:'log'}))})}
     /* 💉 마운자로 카드 — 펜 번호 = 주차, 각 줄은 그 펜의 결과(끝 체중·이 펜에서 변한 양·기준부터 누계). 재료는 shotList() 하나다. */
     const shotLast=shotAll.length?shotAll[shotAll.length-1]:null;
     const shotBase=shotAll.find(x=>x.base)||null;
@@ -2956,7 +2963,7 @@ class Component extends DCLogic {
       totalColor:x.total==null?'#8B887C':x.total<=0?'#17A673':'#E5484D',
       bg:x.d===this.TODAY?'#F1EDFF':th.chipBg}));
     const shotHead=shotLast?(shotLast.n+'펜째 · '+shotLast.n+'주차'):'아직 기록 없음';
-    const shotSub=shotLast
+    const shotSub=cycLine?cycLine:shotLast
       ?(this.lbl(shotLast.d)+(shotLast.t?(' '+shotLast.t):'')+' 맞음 · 다음 '+this.lbl(this.addDays(shotLast.d,7)))
       :'아래 버튼을 켜고 달력에서 맞은 날을 눌러 주세요';
     const shotDropText=shotDrop!=null?kg1(shotDrop):'—';
