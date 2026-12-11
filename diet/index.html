@@ -774,6 +774,9 @@ html{color-scheme:light}
             <div style="height:100%;width:{{rmPct}}%;background:{{accent}};border-radius:99px"></div>
           </div>
           <div style="font-size:12px;color:#8B887C;margin-top:8px;line-height:1.65">{{rmSummary}}</div>
+          <sc-if value="{{rmPlanOn}}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#F4F1EA;font-size:13.5px;font-weight:800;color:#1F1E1A;line-height:1.6">{{rmPlan}}</div>
+          </sc-if>
           <div style="margin-top:12px;padding-top:11px;border-top:1px solid #F4F2ED">
             <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
               <div style="font-size:12.5px;font-weight:800;color:#17A673">🎲 달성 말판</div>
@@ -3310,6 +3313,9 @@ class Component extends DCLogic {
       /* 일지 = 트레이너 자리 */
       rmGoalW:fmt(rmGoalW),rmCurW:fmt(rmCur),rmLeftW:fmt(Math.max(0,+(rmCur-rmGoalW).toFixed(1))),
       rmPct:Math.max(0,Math.min(100,Math.round(rmDone/rmTotal*100))),rmPaceText:'주 '+wkp.pace+'kg 페이스',
+      /* 💉 감량기·유지기 플랜을 로드맵 맨 위에 크게 (2026-12-11 사장님 「마운자로 플랜이 전혀 없다」 → 「ㅇㅇ」). 재료는 set.cycle 하나 — 달력 칸 색과 같은 자리. */
+      rmPlanOn:(gset.cycle||[]).some(p=>p.to>=this.TODAY),
+      rmPlan:'💉 플랜  '+(gset.cycle||[]).filter(p=>p.to>=this.TODAY).map(p=>{const m=d=>(+d.slice(5,7))+'/'+(+d.slice(8,10));return (p.k==='cut'?'🟠 감량 ':'🟢 유지 ')+m(p.from)+'~'+m(p.to)+((p.shots||[]).length?(' ('+p.shots[0].mg+'mg '+p.shots.map(x=>m(x.d)).join('·')+')'):'')}).join('  →  '),
       rmSummary:'시작 '+fmt(rmStart)+'kg에서 '+fmt(+rmDone.toFixed(1))+'kg 왔다 · 남은 '+wkp.weeksText+(wkp.weeksLeft!=null?(' · 이 페이스면 '+md(rmEta)+' 무렵 '+fmt(rmGoalW)+'kg'):' · 이번 주는 줄이지 않는 주간이다')
         +(rmFin&&!rmFin.over?(' · 최종 '+md(rmFin.fd)+'까지 '+rmFin.weeks+'주 — 그때 '+fmt(rmGoalW)+'kg이 되려면 주 '+rmFin.need+'kg'):''),
       rmSteps,bdCells:bdFlat,bdDone:bdPast.length,bdLeftN:bdLeft,bdInfo,tpRows,
