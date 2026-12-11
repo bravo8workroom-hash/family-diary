@@ -812,7 +812,11 @@ html{color-scheme:light}
         </div>
 
         <div style="background:{{cardBg}};border:1px solid {{cardBorder}};border-radius:{{radL}};padding:16px 18px">
-          <div style="font-size:13px;font-weight:700;color:#8B887C;margin-bottom:4px">🏋️ 트레이너의 이번 주 계획</div>
+          <button onClick="{{tfTpTap}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font:inherit;color:inherit">
+            <span style="font-size:13px;font-weight:700;color:#8B887C">🏋️ 트레이너의 이번 주 계획</span>
+            <span style="display:flex;align-items:center;gap:8px;flex:none"><span style="font-size:11px;color:#B5B2A6;flex:none">{{tfTpChev}}</span></span>
+          </button>
+          <sc-if value="{{tfTpOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px">
           <sc-for list="{{tpRows}}" as="tp" hint-placeholder-count="8">
             <div style="display:flex;gap:9px;align-items:flex-start;padding:11px 0;border-top:1px solid #F7F6F2">
               <span style="font-size:14px;flex:none;width:20px;text-align:center;line-height:1.4">{{tp.icon}}</span>
@@ -823,14 +827,16 @@ html{color-scheme:light}
               <span style="font-size:12px;font-weight:800;color:{{tp.valColor}};flex:none">{{tp.val}}</span>
             </div>
           </sc-for>
+          </div></sc-if>
         </div>
 
 
         <div style="background:{{cardBg}};border:1px solid {{cardBorder}};border-radius:{{radL}};padding:16px 18px">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-            <div style="font-size:13px;font-weight:700;color:#8B887C">🕰 내 소화 시계</div>
-            <div style="font-size:11.5px;font-weight:700;color:{{dgStageColor}}">{{dgStage}}</div>
-          </div>
+          <button onClick="{{tfDgTap}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font:inherit;color:inherit">
+            <span style="font-size:13px;font-weight:700;color:#8B887C">🕰 내 소화 시계</span>
+            <span style="display:flex;align-items:center;gap:8px;flex:none"><span style="font-size:11.5px;font-weight:700;color:{{dgStageColor}}">{{dgStage}}</span><span style="font-size:11px;color:#B5B2A6;flex:none">{{tfDgChev}}</span></span>
+          </button>
+          <sc-if value="{{tfDgOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px">
           <sc-for list="{{dgRows}}" as="dr" hint-placeholder-count="3">
             <div style="display:flex;align-items:center;gap:7px;padding:7px 0;border-top:1px solid #F7F6F2">
               <span style="font-size:12px;font-weight:700;color:#5C594E;width:32px;flex:none">{{dr.t}}</span>
@@ -852,10 +858,15 @@ html{color-scheme:light}
             </sc-if>
           </div>
           <div style="font-size:10.5px;color:#B5B2A6;margin-top:8px;line-height:1.55">{{dgNote}}</div>
+          </div></sc-if>
         </div>
 
         <div style="background:{{cardBg}};border:1px solid {{cardBorder}};border-radius:{{radL}};padding:16px 18px">
-          <div style="font-size:13px;font-weight:700;color:#8B887C;margin-bottom:10px">📚 지난 일지</div>
+          <button onClick="{{tfJlTap}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font:inherit;color:inherit">
+            <span style="font-size:13px;font-weight:700;color:#8B887C">📚 지난 일지</span>
+            <span style="display:flex;align-items:center;gap:8px;flex:none"><span style="font-size:11px;color:#B5B2A6;flex:none">{{tfJlChev}}</span></span>
+          </button>
+          <sc-if value="{{tfJlOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px">
           <sc-if value="{{jNoRecent}}" hint-placeholder-val="{{ true }}">
             <div style="padding:8px 0;color:#B5B2A6;font-size:13px">아직 적은 일지가 없어요</div>
           </sc-if>
@@ -873,13 +884,15 @@ html{color-scheme:light}
               </sc-if>
             </div>
           </sc-for>
+          </div></sc-if>
         </div>
 
         <div style="background:{{cardBg}};border:1px solid {{cardBorder}};border-radius:{{radL}};padding:16px 18px">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-            <div style="font-size:13px;font-weight:700;color:#8B887C">📒 노트</div>
-            <div style="font-size:12px;font-weight:800;color:{{accent}}">{{ntCount}}</div>
-          </div>
+          <button onClick="{{tfNtTap}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font:inherit;color:inherit">
+            <span style="font-size:13px;font-weight:700;color:#8B887C">📒 노트</span>
+            <span style="display:flex;align-items:center;gap:8px;flex:none"><span style="font-size:12px;font-weight:800;color:{{accent}}">{{ntCount}}</span><span style="font-size:11px;color:#B5B2A6;flex:none">{{tfNtChev}}</span></span>
+          </button>
+          <sc-if value="{{tfNtOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px">
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
             <sc-for list="{{ntKinds}}" as="nk" hint-placeholder-count="3">
               <button onClick="{{nk.pick}}" style="border:1px solid {{cardBorder}};background:{{nk.bg}};color:{{nk.color}};border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer">{{nk.label}}</button>
@@ -907,6 +920,7 @@ html{color-scheme:light}
           <sc-if value="{{ntHasMore}}" hint-placeholder-val="{{ true }}">
             <button onClick="{{ntMoreTap}}" style="width:100%;margin-top:10px;border:1px solid {{cardBorder}};background:{{chipBg}};color:#5C594E;border-radius:{{radM}};padding:11px 0;font-size:12.5px;font-weight:800;cursor:pointer">{{ntMoreLabel}}</button>
           </sc-if>
+          </div></sc-if>
         </div>
       </div>
     </sc-if>
@@ -1546,7 +1560,7 @@ class Component extends DCLogic {
       ai:{spent:0,calls:0},foods:F,weights:W,dayMode:DM,posts:P,workouts:WO,woOpen:null,woD:'',
       water:{},cond:{},lifts:{},journal:{},combos:CB,favs:FV,carbUp:{},safe:{},todo:{items:[],done:[]},
       stock:{shop:[],home:[]},weekGoals:{},favMute:[],wins:{},shots:{},shotPick:false,
-      cm:null,fv:null,liftM:null,stockAdd:{shop:'',home:''},tdDraft:'',tdPh:[],pnSel:null,mmOpen:false,mmDraft:'',plan:null,woDate:null,ntOpen:-1,ntKind:'전체',ntMore:false,jOpen:null,bdSel:null,
+      cm:null,fv:null,liftM:null,stockAdd:{shop:'',home:''},tdDraft:'',tdPh:[],pnSel:null,mmOpen:false,mmDraft:'',plan:null,woDate:null,ntOpen:-1,ntKind:'전체',ntMore:false,jOpen:null,tOpen:{},bdSel:null,
       editW:null,fm:null,aiBusy:false,pm:null,toastMsg:null,replyTo:null,cInput:'',aiReplying:false,aiQueue:[],avatar:null,apiOpen:false,apiUnlocked:false,apiPassInput:'',apiPassErr:false};
   }
   fmt(n){return (n==null||n===''||isNaN(+n))?'—':(+n).toLocaleString('ko-KR')}
@@ -2775,6 +2789,7 @@ class Component extends DCLogic {
   importFile(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(String(r.result));if(!o||o.app!=='dietgram')throw new Error('bad');this.applyBackup(o);this.toast(this.say('백업을 불러왔어요 ✓','백업을 불러왔사와요 👑'))}catch(_){this.toast('백업 파일을 읽을 수 없어요')}};r.readAsText(f)}
   checkServerBackup(hadLocal){fetch('dietgram-backup.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{if(!o||o.app!=='dietgram'||!o.savedAt)return;let seen=null;try{seen=localStorage.getItem('dgm_bkSeen')}catch(_){}if(seen===o.savedAt)return;const d=String(o.savedAt).slice(0,10);const ok=!hadLocal||window.confirm('서버에 '+d+' 백업이 있어요. 이 기기의 기록을 백업 내용으로 바꿀까요?');if(ok){this.applyBackup(o);this.toast(this.say(d+' 백업을 불러왔어요 ✓','백업을 불러왔사와요 👑'))}try{localStorage.setItem('dgm_bkSeen',o.savedAt)}catch(_){}}).catch(()=>{})}
   shrink(f,max,q){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const raw=String(r.result);const img=new Image();img.onload=()=>{const sc=Math.min(1,max/Math.max(img.width,img.height));if(sc>=1&&f.size<400000)return res(raw);const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*sc));cv.height=Math.max(1,Math.round(img.height*sc));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',q||0.8))};img.onerror=()=>res(raw);img.src=raw};r.readAsDataURL(f)})}
+  tfTog(k){const o={...(this.state.tOpen||{})};o[k]=!o[k];this.setState({tOpen:o})}
   isWide(){try{return typeof window!=='undefined'&&!!window.matchMedia&&window.matchMedia('(min-width:1024px)').matches}catch(_){return false}}
   watchWide(){try{if(typeof window==='undefined'||!window.matchMedia)return;const m=window.matchMedia('(min-width:1024px)');this._mq=m;this._onMq=e=>this.setState({wide:e.matches});m.addEventListener?m.addEventListener('change',this._onMq):m.addListener(this._onMq);if(m.matches!==this.state.wide)this.setState({wide:m.matches})}catch(_){}}
   componentWillUnmount(){try{const m=this._mq;if(m&&this._onMq)m.removeEventListener?m.removeEventListener('change',this._onMq):m.removeListener(this._onMq)}catch(_){}}
@@ -3329,6 +3344,11 @@ class Component extends DCLogic {
       ntRows:ntList.map((n,j)=>({date:this.lbl(n.d),showDate:j===0||ntList[j-1].d!==n.d,
         title:n.t,body:n.b,kind:n.k,open:S.ntOpen===n.i,chev:S.ntOpen===n.i?'▲':'▼',
         toggle:()=>this.setState({ntOpen:this.state.ntOpen===n.i?-1:n.i})})),
+      /* 트레이너 탭 접기 — 로드맵만 늘 펼침, 나머지 4장은 제목 한 줄 (2026-12-12 사장님 「블록을 한번에 볼 수 있게」) */
+      tfTpOpen:!!(S.tOpen||{}).Tp,tfTpChev:(S.tOpen||{}).Tp?'▲':'▼',tfTpTap:()=>this.tfTog('Tp'),
+      tfDgOpen:!!(S.tOpen||{}).Dg,tfDgChev:(S.tOpen||{}).Dg?'▲':'▼',tfDgTap:()=>this.tfTog('Dg'),
+      tfJlOpen:!!(S.tOpen||{}).Jl,tfJlChev:(S.tOpen||{}).Jl?'▲':'▼',tfJlTap:()=>this.tfTog('Jl'),
+      tfNtOpen:!!(S.tOpen||{}).Nt,tfNtChev:(S.tOpen||{}).Nt?'▲':'▼',tfNtTap:()=>this.tfTog('Nt'),
       jNoRecent:!jKeys.length,
       jRecent:jKeys.map(k=>{const v=S.journal[k]||{},op=S.jOpen===k;
         const parts=[['판단 / 결정',v.decide],['남은 계획',v.plan],['메모',v.memo]].filter(x=>String(x[1]||'').trim());
