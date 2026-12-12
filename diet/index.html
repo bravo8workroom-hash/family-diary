@@ -929,6 +929,56 @@ html{color-scheme:light}
           </sc-if>
           </div></sc-if>
         </div>
+        <div style="background:{{cardBg}};border:1px solid {{cardBorder}};border-radius:{{radL}};padding:16px 18px">
+          <button onClick="{{tfFcTap}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font:inherit;color:inherit">
+            <span style="font-size:13px;font-weight:700;color:#8B887C">🙂 얼굴운동</span>
+            <span style="display:flex;align-items:center;gap:8px;flex:none"><span style="font-size:12px;font-weight:800;color:{{accent}}">{{fcCount}}</span><span style="font-size:11px;color:#B5B2A6;flex:none">{{tfFcChev}}</span></span>
+          </button>
+          <sc-if value="{{tfFcOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px">
+          <div style="font-size:11.5px;color:#B5B2A6;line-height:1.6;word-break:keep-all">영상을 보며 따라 하는 곳이에요. 제목을 누르면 펼쳐지고, ▶ 시각 단추를 누르면 그 장면부터 여기서 바로 재생돼요.</div>
+          <sc-for list="{{fcRows}}" as="fc" hint-placeholder-count="3">
+            <div style="border-top:1px solid #EDEBE4;margin-top:8px">
+              <button onClick="{{fc.toggle}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;gap:9px;padding:10px 0;min-height:44px;font:inherit;color:inherit">
+                <div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;color:#8B887C;word-break:keep-all">{{fc.meta}}</div><div style="font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:break-word">{{fc.title}}</div></div>
+                <span style="font-size:11px;color:#B5B2A6;flex:none">{{fc.chev}}</span>
+              </button>
+              <sc-if value="{{fc.open}}" hint-placeholder-val="{{ false }}"><div style="padding:0 2px 14px">
+                <div data-face-player="{{fc.no}}" style="width:100%;max-width:{{fc.maxW}};margin:0 auto 10px;aspect-ratio:{{fc.ratio}};border-radius:12px;overflow:hidden;background:#000">
+                  <sc-if value="{{fc.playing}}" hint-placeholder-val="{{ false }}">
+                    <iframe src="{{fc.src}}" title="{{fc.title}}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="" style="width:100%;height:100%;border:0;display:block"></iframe>
+                  </sc-if>
+                  <sc-if value="{{fc.cover}}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{fc.play}}" style="width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#000;position:relative;display:block">
+                      <img src="{{fc.thumb}}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.85">
+                      <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(194,54,47,.92);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center">▶</span>
+                    </button>
+                  </sc-if>
+                </div>
+                <div style="font-size:12.5px;color:#4A4840;line-height:1.7;background:{{chipBg}};border-radius:10px;padding:9px 11px;margin-bottom:6px;word-break:keep-all;overflow-wrap:break-word"><b>어디에 쓰나</b> · {{fc.use}}</div>
+                <div style="font-size:12.5px;color:#5C594E;line-height:1.7;padding:0 2px 4px;word-break:keep-all;overflow-wrap:break-word"><b>준비물</b> · {{fc.mat}}</div>
+                <sc-for list="{{fc.steps}}" as="st" hint-placeholder-count="4">
+                  <div style="padding:10px 0;border-top:1px dashed #EDEBE4">
+                    <div style="font-size:13.5px;font-weight:800;line-height:1.5;word-break:keep-all">{{st.no}}. {{st.w}}</div>
+                    <div style="font-size:13px;color:#4A4840;line-height:1.8;word-break:keep-all;overflow-wrap:break-word">{{st.h}}</div>
+                    <sc-if value="{{st.hasN}}" hint-placeholder-val="{{ true }}">
+                      <div style="font-size:12px;font-weight:800;color:{{accent}};margin-top:2px;word-break:keep-all">{{st.n}}</div>
+                    </sc-if>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+                      <sc-for list="{{st.at}}" as="tm" hint-placeholder-count="2">
+                        <button onClick="{{tm.go}}" style="min-height:36px;border:0;background:#FDECEC;color:#C2362F;border-radius:99px;padding:0 13px;font-size:12.5px;font-weight:800;cursor:pointer">▶ {{tm.l}}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-for>
+                <div style="margin-top:6px;padding-top:8px;border-top:1px dashed #EDEBE4;font-size:12px;color:#8B887C;line-height:1.7;word-break:keep-all;overflow-wrap:break-word"><b>주의</b>
+                  <sc-for list="{{fc.care}}" as="cr" hint-placeholder-count="2"><div>· {{cr.t}}</div></sc-for>
+                </div>
+                <div style="margin-top:6px;font-size:11px;color:#B5B2A6;line-height:1.6;word-break:keep-all">출처 · {{fc.from}}</div>
+              </div></sc-if>
+            </div>
+          </sc-for>
+          </div></sc-if>
+        </div>
       </div>
     </sc-if>
 
@@ -1567,7 +1617,7 @@ class Component extends DCLogic {
       ai:{spent:0,calls:0},foods:F,weights:W,dayMode:DM,posts:P,workouts:WO,woOpen:null,woD:'',
       water:{},cond:{},lifts:{},journal:{},combos:CB,favs:FV,carbUp:{},safe:{},todo:{items:[],done:[]},
       stock:{shop:[],home:[]},weekGoals:{},favMute:[],wins:{},shots:{},shotPick:false,
-      cm:null,fv:null,liftM:null,stockAdd:{shop:'',home:''},tdDraft:'',tdPh:[],pnSel:null,mmOpen:false,mmDraft:'',plan:null,woDate:null,ntOpen:-1,ntKind:'전체',ntMore:false,jOpen:null,tOpen:{},bdSel:null,
+      cm:null,fv:null,liftM:null,stockAdd:{shop:'',home:''},tdDraft:'',tdPh:[],pnSel:null,mmOpen:false,mmDraft:'',plan:null,woDate:null,ntOpen:-1,ntKind:'전체',ntMore:false,fcOpen:-1,faceV:null,jOpen:null,tOpen:{},bdSel:null,
       editW:null,fm:null,aiBusy:false,pm:null,toastMsg:null,replyTo:null,cInput:'',aiReplying:false,aiQueue:[],avatar:null,apiOpen:false,apiUnlocked:false,apiPassInput:'',apiPassErr:false};
   }
   fmt(n){return (n==null||n===''||isNaN(+n))?'—':(+n).toLocaleString('ko-KR')}
@@ -1684,21 +1734,46 @@ class Component extends DCLogic {
     {name:'연어회',amt:100,unit:'g',kcal:207,c:0,p:20,f:13,meal:'저녁'},
     {name:'퀘스트 프로틴바',amt:1,unit:'개',kcal:200,c:21,p:20,f:9,meal:'간식'},
     {name:'이너뷰티',amt:1,unit:'개',kcal:10,c:2,p:0,f:0,meal:'아침'}];
+  /* 🙂 얼굴운동 — 트레이너 탭의 칸 하나 (2026-12-12 사장님 「얼굴운동 카테고리 만들어서 추가 · 다이어트 노트의 얼굴운동은 삭제」 → 「다이어트 페이지에다 넣어줘」).
+     영상 정리 틀(전역 2-실행-화면.md §10): 채널·날짜·길이·제목 → 페이지 안 재생 → 어디에 쓰나 → 준비물 → 따라 하기(▶ 시각 단추) → 주의 → 출처.
+     글은 영상 말소리·설명글·화면 글자를 옮긴 것이다. 영상에 없는 숫자는 쓰지 않는다. at = 초. sh = 쇼츠(세로). */
+  FACEV=[
+    {id:'-qDo0LIdiPw',ch:'뿌시영 Boosiyoung',d:'2025-05-27',len:'8:40',t:'두피부터 목까지 — 아침 리프팅 마사지 루틴 (12가지)',
+     use:'바쁜 날은 ① 두피 대충 + ⑤ 중안부 + ⑥ 눈썹, 이 셋만 — 영상 속 말로 「5분도 안 걸린다」(5:55).',
+     mat:'오일(아무 오일이나 — 영상은 아기 오일) · 괄사 · 빗. 도구가 없으면 손으로.',
+     st:[{w:'두피 풀기',h:'헤어라인부터 두피를 손이나 괄사로 풀고, 뒷목까지 내려간다. 빗으로 톡톡 두드려도 된다.',n:'시간 없을 때 얼굴은 건너뛰어도 두피는 매일 (영상 속 말)',at:[12,38,45,69]},
+       {w:'귀 · 가슴 위쪽 풀기',h:'귀 둘레를 문지르고, 가슴 가운데와 가슴 라인까지 푼다. 기계를 쓰면 가장 약한 1단계로, 닿을락 말락.',at:[85,98,110]},
+       {w:'손 비벼 열 내고 귀 주무르기',h:'손바닥을 비벼 따뜻하게 → 귀를 반으로 접으며 주무르고 당긴다 → 목에서 어깨 쪽으로 쓸어내린다.',n:'손 비비기 50번쯤',at:[148,152,157]},
+       {w:'오일 바르고 눈썹 · 이마 위로',h:'얼굴·목·어깨까지 오일을 바르고, 눈썹 라인부터 이마 위쪽으로 쓸어 올린다.',at:[166,177,182]},
+       {w:'중안부(코 옆~광대) 눌러 올리기 ★',h:'코 옆을 눌러 딱 걸리는 곳을 꾹꾹 → 코 한쪽을 잡고 반대 손으로 귀까지 쓸어 올린다 → 코 옆에서 눈썹까지 누른다 → 옆머리를 잡고 광대 라인을 따라 두피까지 올린다 → 올린 채 고정하듯 누르고 심호흡 → 목 림프 따라 쓸어내려 마무리. 반대쪽도 똑같이.',n:'10~15번',at:[218,244,248,256,263,281,287,308]},
+       {w:'눈썹 꼬집기 → 이마까지 올리기 ★',h:'눈썹 라인을 따라 꼬집고, 눈썹 가운데는 세로로도 꼬집는다(미간 주름). 그다음 눈썹에서 이마까지 꾹꾹 누르며 올린다.',at:[323,327,333]},
+       {w:'코 둘레',h:'입술 근육과 입술을 꼬집는다 → 양쪽 코를 잡고 올린다 → 새끼손가락을 콧구멍에 넣고 코로 숨을 마시며 뺀다. 「콧볼이 줄어든다고 한다」는 영상 속 말이고, 근거는 영상에 없음.',n:'꼬집기 20번 · 콧볼 15~20번',at:[374,377,386,390]},
+       {w:'목 옆(목빗근) 살살',h:'목 옆에 잡히는 근육을 손가락 끝으로 살살 문지르고, 목 전체를 쓸어내린다. 절대 세게 하지 않는다.',at:[404,419,423]},
+       {w:'중안부만 움직이기',h:'손가락으로 인중을 잡아 다른 곳이 안 움직이게 하고, 코 옆~광대만 위로 끌어올린다. 어려우면 인중과 입술을 같이 잡고 입꼬리를 올려 웃는다.',n:'처음엔 잘 안 된다 — 계속하면 된다 (영상 속 말)',at:[428,431,459,461]},
+       {w:'목 운동',h:'목을 스트레칭하듯 먼저 풀고, 앞을 보고 · 고개를 왼쪽으로 · 오른쪽으로 돌려서 한다. 끝에 위·아래·양옆으로 늘인다.',n:'앞 10번 + 왼쪽 10번 + 오른쪽 10번 = 3세트',at:[478,487,494,498]}],
+     care:['세게 하면 안 좋다 — 「절대 자극적이지 않게」 (1:15 · 5:06)','기계는 가장 약한 1단계, 닿을락 말락 (1:41 · 2:09)','올라간 얼굴은 몇 분 지나면 다시 내려온다 — 매일 쌓여야 유지된다는 게 영상 속 말 (4:57)','유튜버 본인 루틴이다(「저만의 방법」 4:19) — 의학 근거는 영상에 없음'],
+     src:'뿌시영 Boosiyoung · 유튜브 2025-05-27 · 영상 말소리(자막)를 글자로 바꿔 정리(요약)'},
+    {id:'h7ii3HAKsLc',sh:1,ch:'수페이스 SU:FACE',d:'2026-09-03',len:'0:19',t:'팔자주름 운동 4단계 (쇼츠)',
+     use:'팔자주름이 신경 쓰일 때 — 스킨케어하면서 하루 1분 (영상 설명글).',
+     mat:'없음 — 손만',
+     st:[{w:'입 둘레 운동 + 팔자 라인 늘이기',h:'두 손으로 볼과 광대를 위로 가볍게 잡아 고정하고, 입술을 「오—」로 길게 내민다.',at:[4]},
+       {w:'중안면 근막 마사지',h:'엄지를 콧볼 옆에 대고 입을 가볍게 벌린 채, 광대 바깥쪽으로 부드럽게 쓸어 올린다.',at:[8]},
+       {w:'콧볼 바로 옆 풀기',h:'손가락 마디로 콧볼 바로 옆을 잡고, 작게 원을 그리듯 천천히 푼다.',at:[11]},
+       {w:'콧볼 옆 깊은 곳 풀기',h:'주먹 쥔 손가락 마디를 콧볼 양옆에 붙이고, 세게 누르지 말고 천천히 좌우로 굴린다.',at:[15]}],
+     care:['과하게 누르지 않는다 (영상 설명글)','단계마다 몇 번·몇 초는 영상에 없음 — 설명글에 「하루 1분」만 있다'],
+     src:'수페이스 SU:FACE · 유튜브 쇼츠 2026-09-03 · 말소리 없음 — 영상 설명글과 화면 글자를 정리(요약)'},
+    {id:'hqzPODpoHRI',sh:1,ch:'바로우맘',d:'2025-10-20',len:'0:15',t:'팔자주름 원인 근육 풀기 — 괄사 (쇼츠)',
+     use:'깊은 팔자주름 — 코 옆 근육(상순비익거근)을 풀어야 한다는 영상 (0:05).',
+     mat:'괄사 (영상은 손괄사)',
+     st:[{w:'입을 「오」 모양으로',h:'입을 O 모양으로 만들어 볼을 편다.',at:[7]},
+       {w:'코 옆 둥글리며 풀기',h:'괄사 끝을 코 옆에 대고 작게 둥글리며 먼저 푼다.',at:[8]},
+       {w:'코 라인 따라 눈썹까지 쓸기',h:'코 옆 라인을 따라 눈썹까지 쓸어 올린다.',at:[11]}],
+     care:['몇 번·얼마나 세게는 영상에 없음','「깊은 팔자주름에 효과적」(0:13)은 영상 속 말 — 근거는 영상에 없음'],
+     src:'바로우맘(페이스요가 지도자) · 유튜브 쇼츠 2025-10-20 · 말소리 없음 — 화면 글자를 정리(요약)'}];
   /* 트레이너 노트 — 메인 · 레시피 두 구분. 화면 글자라 한글이다.
-     k: '메인' | '레시피' | '얼굴운동'(2026-12-11 사장님 「얼굴 운동 따로 카테고리」). 새 이야기는 맨 위에 날짜 내림차순으로 넣는다. */
+     k: '메인' | '레시피'. 새 이야기는 맨 위에 날짜 내림차순으로 넣는다.
+     얼굴운동은 노트에서 빠져 트레이너 탭의 「🙂 얼굴운동」 칸(FACEV)으로 갔다 (2026-12-12 사장님). */
   TNOTES=[
-    {d:'2026-12-11',k:'얼굴운동',v:[{t:'한 번에 따라 하기 15분 — 중안부 페이스요가 (바른건강)',u:'https://www.youtube.com/watch?v=_V0ivJarZ40'}],t:'얼굴운동 — 왜 · 언제 · 어떤 순서로 (먼저 읽기)',
-     b:'왜: 마운자로로 빨리 빠지면 얼굴 볼륨이 먼저 꺼진다. GLP-1 사용자 504명 설문에서 피부 변화를 느낀 사람 가운데 10.9%가 얼굴 볼륨 감소, 8.3%가 처짐, 7.7%가 턱선 처짐을 말했고, 9kg 넘게 빠진 사람에게 더 많았다 (Journal of Cosmetic Dermatology 2025, NBC 보도). 감량기를 1주 0.5kg으로 묶은 것과 같은 이유다.\n\n근거는 작다: 노스웨스턴대 연구(JAMA Dermatology 2018) — 40~65세 여성 16명이 하루 30분씩 8주, 그다음 이틀에 한 번 30분씩 12주. 볼 위·아래가 도톰해졌고, 남이 본 나이가 50.8세 → 48.1세. 다만 대조군이 없고 운동을 만든 강사가 공동저자다. 「해 볼 만하다」이지 「확실하다」는 아니다.\n\n언제: 지금부터 8주(유지 4주 + 감량 4주, 2/4까지) 매일 — 연구도 처음 8주는 매일이었다. 그 뒤로는 이틀에 한 번. 씻고 난 저녁, 거울 앞에서.\n\n순서 (약 13분): ① 풀기 2분 → ② 볼 5분 → ③ 턱선·목 3분 → ④ 눈가 2분 → ⑤ 이마 1분 → 끝에 풀기 한 번 더. 연구는 하루 30분이었다 — 여유 있는 날은 ②~⑤를 한 바퀴 더.\n\n지킬 것: 아프면 멈춘다. 턱에서 소리가 나거나 아프면 턱 운동은 뺀다. 이마는 꼭 손으로 누르고 한다. 얼굴에 상처·붉은기가 있으면 풀기(마사지)는 쉰다. 2주에 한 번, 주사 맞는 날 아침에 같은 자리·같은 빛에서 정면·옆 사진을 남긴다.'},
-    {d:'2026-12-11',k:'얼굴운동',v:[{t:'얼굴·목 림프 마사지 따라 하기 (오상신경외과의원)',u:'https://www.youtube.com/watch?v=MLRSERJy50o'}],t:'① 풀기 — 시작과 끝에 (2분)',
-     b:'손을 씻고 로션이나 오일을 조금 바른다. 동작마다 3번씩, 세게 누르지 않는다.\n\n0. 목 쓸어내리기 — 눈 감고 숨을 깊게 쉬며, 손바닥을 목 아래쪽에 대고 가운데로 가볍게 쓸어내린다.\n1. 턱 쓸어올리기 — 턱끝에서 귓불 쪽으로 손으로 쓸어 올린다.\n2. 턱선 집기 — 엄지·검지로 턱끝에서 귓불까지 턱선을 따라 살짝 집으며 간다.\n3. 턱관절 돌리기 — 귀 앞 턱이 접히는 자리에 손가락을 대고 시계 방향, 반대 방향으로 작은 원.\n4. 눈 둘레 — 콧등 옆에서 시작해 눈 둘레를 손가락으로 한 바퀴.\n5. 관자놀이 — 손가락으로 작은 원을 그린다.\n6. 눈썹 집기 — 콧등 쪽에서 관자놀이 쪽으로 눈썹을 살짝 집으며 간다.\n7. 이마 쓸기 — 미간에서 관자놀이로 쓸고, 한 번 할 때마다 1cm쯤 위로 올라간다.\n8. 귀 당기기 — 귓불부터 잡고 머리에서 멀어지게 살짝 당긴다.\n\n출처: 클리블랜드 클리닉 얼굴 마사지 8단계 (2022).'},
-    {d:'2026-12-11',k:'얼굴운동',v:[{t:'처진 볼살 리프팅 페이스요가 (시너지성형외과)',u:'https://www.youtube.com/watch?v=_mrU-_iVDXw'},{t:'1분 볼살 리프팅 페이스요가 (스킨나이연구소)',u:'https://www.youtube.com/watch?v=OR31FDMR-mA'}],t:'② 볼 — 꺼진 광대 밑을 채우는 운동 (5분)',
-     b:'연구에서 효과가 난 자리가 볼 위·아래다. 다섯 칸 중 이 칸이 제일 중요하다.\n\n1. 볼 들어올리기 (연구 운동 「Cheek Lifter」)\n입을 「오」 모양으로 벌리고 윗입술로 윗니를 덮는다. 그 상태로 웃어서 볼 근육을 위로 올린다. 손가락을 광대 위에 가볍게 얹고, 볼을 내렸다가 다시 올린다. 1분 동안 천천히 되풀이.\n\n2. 볼 조각하기 (연구 운동 「Happy Cheeks Sculpting」)\n이를 보이지 않고 웃는다 → 입술을 오므린 채 다시 웃어 볼을 밀어 올린다 → 손가락을 입꼬리에 대고 볼 맨 위까지 밀어 올린 채 20초 버틴다. 3번.\n\n3. 공기 옮기기\n입에 공기를 가득 담고 오른볼 → 왼볼 → 윗입술 밑 → 아랫입술 밑으로 천천히 옮긴다. 30초씩 2번. (널리 쓰이는 페이스요가 동작 — 연구 근거는 없다)\n\n출처: 1·2는 노스웨스턴대 보도자료(2018) — 연구에 쓴 32가지 중 방법이 공개된 둘이다. 연구는 한 동작을 약 1분씩 했다.'},
-    {d:'2026-12-11',k:'얼굴운동',v:[{t:'목주름·이중턱 광경근 스트레칭 (채널A 닥터 지바고)',u:'https://www.youtube.com/watch?v=9G7_lkIAwWk'},{t:'이중턱 페이스요가 (요가다이어트)',u:'https://www.youtube.com/watch?v=q5YMtYT6il0'}],t:'③ 턱선·목 — 턱 밑 처짐 (3분)',
-     b:'1. 입 말아 턱 닫기\n입을 「아」로 벌리고 아랫입술과 입꼬리를 안으로 살짝 말아 넣은 채, 턱을 천천히 위로 닫는다. 천천히 10번 → 10~20초 쉰다. 2세트.\n\n2. 천장 보며 입술 내밀기\n어깨 힘을 빼고 턱을 들어 천장을 본다. 목 앞이 당기면 그 자세로 입술을 앞으로 쭉 내밀어 10초. 5번.\n\n3. 혀로 입천장 밀기\n천장을 보는 자세 그대로 혀 전체로 입천장을 꾹 민다 — 턱 밑이 단단해지는 게 느껴진다. 10초씩 5번. (널리 쓰이는 동작 — 연구 근거는 없다)\n\n⚠ 이를 갈거나 턱관절이 아프면 1번은 뺀다.\n\n출처: 1·2는 페이스요가 안내 글(검색 2026-12-11). 연구에도 턱·목 운동(「Scooping」)이 있었지만 방법은 공개되지 않았다.'},
-    {d:'2026-12-11',k:'얼굴운동',v:[{t:'눈주름·눈처짐 마사지 3가지 (모델엄마TV)',u:'https://www.youtube.com/watch?v=I6tPfX6Vt30'}],t:'④ 눈가 — 눈 밑·눈꺼풀 (2분)',
-     b:'1. V자 눈 운동\n양손 가운뎃손가락을 눈썹 안쪽 끝(콧등 쪽)에, 검지를 눈썹 바깥 끝에 대서 V자를 만든다. 위를 바라보며 아랫눈꺼풀을 끌어올리듯 눈을 가늘게 떴다 풀었다 6번 → 마지막에 눈을 꼭 감고 10초.\n\n2. 눈썹 들기 (손으로 받치고)\n검지를 눈썹 바로 밑에 대고 받친 채, 눈썹을 올리려고 힘주고 손가락으로 버틴다. 5초씩 5번.\n\n연구에도 「윗눈꺼풀 탄력」 운동이 있었지만 방법은 공개되지 않았다 — 위 둘은 널리 쓰이는 페이스요가 동작이고 연구 근거는 없다.'},
-    {d:'2026-12-11',k:'얼굴운동',v:[{t:'이마·눈가 주름 마사지 — 한의사 (SBS 좋은아침)',u:'https://www.youtube.com/watch?v=2uKV8Z4e_CE'}],t:'⑤ 이마 — 손으로 눌러 놓고 (1분)',
-     b:'1. 이마 누르고 눈썹 올리기\n검지·중지를 머리카락 난 자리 바로 아래 이마에 대고, 누른 채 눈썹 쪽으로 살짝 끌어내린다. 그 손에 맞서 눈썹을 들어 올려 10초. 5번.\n\n⚠ 손 없이 이마를 치켜뜨면 가로 주름을 연습하는 셈이다 — 이마는 꼭 손으로 피부를 잡아 두고 한다. 피부과 의사도 같은 표정을 너무 되풀이하면 피부가 접혀 주름이 생길 수 있다고 한다.\n\n출처: 페이스요가 안내 글(검색 2026-12-11) · 주의는 피부과 의사 Joshua Zeichner 인용.'},
     {d:'2026-09-10',k:'메인',t:'다이어트 방법은 하나가 아니다 — 이번 주 모드를 고른다',
      b:'같은 방법을 사철 밀어붙이면 어느 주에는 반드시 어긋난다. 생리전에는 물이 차고, 근력을 시작하면 근육과 글리코겐으로 눈금이 오른다. 그때 「덜 먹기」로 답하면 굶기가 된다.\n\n그래서 모드를 다섯으로 나눴다. 🔥 극적 감량 · 🍽 식단 감량 · 🩸 생리·부종 · 💪 근력 · 🪞 유지.\n\n모드가 바꾸는 것은 협상 가능한 다이얼뿐이다 — 주 페이스, 탄수, 지방, 물, 그리고 말하는 법. 절대선 다섯(식사창 10~18시, 하한 1,200, 단백질 100g, 첫 끼 지방, 물 2L)은 어느 모드에서도 안 바뀐다.\n\n모드는 앱이 혼자 바꾸지 않는다. 지난 7일 몸 상태·식단·운동을 보고 트레이너와 이야기해서 정한다.'},
     {d:'2026-09-10',k:'메인',t:'지방은 45g으로 내렸다 — 무서워하지 말라는 뜻은 그대로다',
@@ -2796,6 +2871,7 @@ class Component extends DCLogic {
   importFile(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(String(r.result));if(!o||o.app!=='dietgram')throw new Error('bad');this.applyBackup(o);this.toast(this.say('백업을 불러왔어요 ✓','백업을 불러왔사와요 👑'))}catch(_){this.toast('백업 파일을 읽을 수 없어요')}};r.readAsText(f)}
   checkServerBackup(hadLocal){fetch('dietgram-backup.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{if(!o||o.app!=='dietgram'||!o.savedAt)return;let seen=null;try{seen=localStorage.getItem('dgm_bkSeen')}catch(_){}if(seen===o.savedAt)return;const d=String(o.savedAt).slice(0,10);const ok=!hadLocal||window.confirm('서버에 '+d+' 백업이 있어요. 이 기기의 기록을 백업 내용으로 바꿀까요?');if(ok){this.applyBackup(o);this.toast(this.say(d+' 백업을 불러왔어요 ✓','백업을 불러왔사와요 👑'))}try{localStorage.setItem('dgm_bkSeen',o.savedAt)}catch(_){}}).catch(()=>{})}
   shrink(f,max,q){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const raw=String(r.result);const img=new Image();img.onload=()=>{const sc=Math.min(1,max/Math.max(img.width,img.height));if(sc>=1&&f.size<400000)return res(raw);const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(img.width*sc));cv.height=Math.max(1,Math.round(img.height*sc));cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',q||0.8))};img.onerror=()=>res(raw);img.src=raw};r.readAsDataURL(f)})}
+  facePlay(i,t){this.setState({fcOpen:i,faceV:{i,s:t,n:(this._fcN=(this._fcN||0)+1)}});setTimeout(()=>{try{const el=document.querySelector('[data-face-player="'+i+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}},80)}
   tfTog(k){const o={...(this.state.tOpen||{})};o[k]=!o[k];this.setState({tOpen:o})}
   isWide(){try{return typeof window!=='undefined'&&!!window.matchMedia&&window.matchMedia('(min-width:1024px)').matches}catch(_){return false}}
   watchWide(){try{if(typeof window==='undefined'||!window.matchMedia)return;const m=window.matchMedia('(min-width:1024px)');this._mq=m;this._onMq=e=>this.setState({wide:e.matches});m.addEventListener?m.addEventListener('change',this._onMq):m.addListener(this._onMq);if(m.matches!==this.state.wide)this.setState({wide:m.matches})}catch(_){}}
@@ -3225,7 +3301,7 @@ class Component extends DCLogic {
        note:'그 외 요일에는 자리가 없다. 미리 정해 두면 충동이 계획이 된다.'},
       {icon:'🚨',name:'안전 예외',val:'항상',valColor:'#E5484D',
        note:'어지러움·손떨림·식은땀·못 먹음·근력 직후에는 클린을 따지지 말고 지금 먹어라.'}];
-    const NT_KINDS=['전체','메인','레시피','얼굴운동'];
+    const NT_KINDS=['전체','메인','레시피'];
     const NT_SHOW=5;
     const ntAll=this.TNOTES.map((n,i)=>({...n,i})).filter(n=>S.ntKind==='전체'||n.k===S.ntKind);
     const ntList=S.ntMore?ntAll:ntAll.slice(0,NT_SHOW);
@@ -3341,7 +3417,7 @@ class Component extends DCLogic {
       rmSummary:'시작 '+fmt(rmStart)+'kg에서 '+fmt(+rmDone.toFixed(1))+'kg 왔다 · 남은 '+wkp.weeksText+(wkp.weeksLeft!=null?(' · 이 페이스면 '+md(rmEta)+' 무렵 '+fmt(rmGoalW)+'kg'):' · 이번 주는 줄이지 않는 주간이다')
         +(rmFin&&!rmFin.over?(' · 최종 '+md(rmFin.fd)+'까지 '+rmFin.weeks+'주 — 그때 '+fmt(rmGoalW)+'kg이 되려면 주 '+rmFin.need+'kg'):''),
       rmSteps,bdCells:bdFlat,bdDone:bdPast.length,bdLeftN:bdLeft,bdInfo,tpRows,
-      ntKinds:NT_KINDS.map(k=>({label:k==='전체'?'전체':(k==='메인'?'📒 메인':k==='얼굴운동'?'🙂 얼굴운동':'🍳 레시피'),
+      ntKinds:NT_KINDS.map(k=>({label:k==='전체'?'전체':(k==='메인'?'📒 메인':'🍳 레시피'),
         bg:S.ntKind===k?th.accent:th.chipBg,color:S.ntKind===k?'#fff':'#5C594E',
         pick:()=>this.setState({ntKind:k,ntOpen:-1,ntMore:false})})),
       ntCount:ntAll.length+'건',ntEmpty:!ntAll.length,
@@ -3358,6 +3434,18 @@ class Component extends DCLogic {
       tfDgOpen:!!(S.tOpen||{}).Dg,tfDgChev:(S.tOpen||{}).Dg?'▲':'▼',tfDgTap:()=>this.tfTog('Dg'),
       tfJlOpen:!!(S.tOpen||{}).Jl,tfJlChev:(S.tOpen||{}).Jl?'▲':'▼',tfJlTap:()=>this.tfTog('Jl'),
       tfNtOpen:!!(S.tOpen||{}).Nt,tfNtChev:(S.tOpen||{}).Nt?'▲':'▼',tfNtTap:()=>this.tfTog('Nt'),
+      tfFcOpen:!!(S.tOpen||{}).Fc,tfFcChev:(S.tOpen||{}).Fc?'▲':'▼',tfFcTap:()=>this.tfTog('Fc'),
+      /* 🙂 얼굴운동 — 표지를 누르거나 ▶ 시각을 누르면 그 자리에서 재생(youtube-nocookie, start=초) */
+      fcCount:this.FACEV.length+'개',
+      fcRows:this.FACEV.map((f,i)=>{const op=S.fcOpen===i,pl=!!(S.faceV&&S.faceV.i===i);const mm=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+        return {no:i,meta:f.ch+' · '+f.d+' · '+f.len,title:f.t,open:op,chev:op?'▲':'▼',
+          toggle:()=>this.setState({fcOpen:op?-1:i,faceV:null}),
+          ratio:f.sh?'9 / 16':'16 / 9',maxW:f.sh?'300px':'100%',playing:pl,cover:!pl,
+          thumb:'https://i.ytimg.com/vi/'+f.id+'/hqdefault.jpg',
+          src:pl?('https://www.youtube-nocookie.com/embed/'+f.id+'?start='+S.faceV.s+'&autoplay=1&playsinline=1&rel=0&n='+S.faceV.n):'',
+          play:()=>this.facePlay(i,0),use:f.use,mat:f.mat,from:f.src,
+          steps:f.st.map((x,j)=>({no:j+1,w:x.w,h:x.h,n:x.n||'',hasN:!!x.n,at:x.at.map(t=>({l:mm(t),go:()=>this.facePlay(i,t)}))})),
+          care:f.care.map(t=>({t}))}}),
       jNoRecent:!jKeys.length,
       jRecent:jKeys.map(k=>{const v=S.journal[k]||{},op=S.jOpen===k;
         const parts=[['판단 / 결정',v.decide],['남은 계획',v.plan],['메모',v.memo]].filter(x=>String(x[1]||'').trim());
