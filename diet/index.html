@@ -38,7 +38,7 @@
 @media (min-width:1440px){.app-shell.wide{--appw:1560px}}
 .app-shell.wide .dash{display:block!important;padding:22px 26px 34px 108px!important}
 .app-shell.wide .dash>[data-screen-label]{min-width:0}
-.app-shell.wide .dash>[data-screen-label='기록'],.app-shell.wide .dash>[data-screen-label='트레이너'],.app-shell.wide .dash>[data-screen-label='달력'],.app-shell.wide .dash>[data-screen-label='피드']{max-width:940px;margin:0 auto}
+.app-shell.wide .dash>[data-screen-label='기록'],.app-shell.wide .dash>[data-screen-label='트레이너'],.app-shell.wide .dash>[data-screen-label='달력'],.app-shell.wide .dash>[data-screen-label='피드'],.app-shell.wide .dash>[data-screen-label='얼굴운동']{max-width:940px;margin:0 auto}
 .app-shell.wide .dash>[data-screen-label]::before{content:attr(data-screen-label);font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--accent,#8B887C);padding:0 2px 8px;border-bottom:2px solid var(--line,#EDEAE3)}
 .app-shell.wide .dash>[data-screen-label='홈']{display:block!important;column-count:2;column-gap:26px}
 @media (min-width:1440px){.app-shell.wide .dash>[data-screen-label='홈']{column-count:3}}
@@ -929,12 +929,14 @@ html{color-scheme:light}
           </sc-if>
           </div></sc-if>
         </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isFace}}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="얼굴운동" style="display:flex;flex-direction:column;gap:14px">
         <div style="background:{{cardBg}};border:1px solid {{cardBorder}};border-radius:{{radL}};padding:16px 18px">
-          <button onClick="{{tfFcTap}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font:inherit;color:inherit">
-            <span style="font-size:13px;font-weight:700;color:#8B887C">🙂 얼굴운동</span>
-            <span style="display:flex;align-items:center;gap:8px;flex:none"><span style="font-size:12px;font-weight:800;color:{{accent}}">{{fcCount}}</span><span style="font-size:11px;color:#B5B2A6;flex:none">{{tfFcChev}}</span></span>
-          </button>
-          <sc-if value="{{tfFcOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0"><span style="font-size:13px;font-weight:700;color:#8B887C">🙂 얼굴운동</span><span style="font-size:12px;font-weight:800;color:{{accent}};flex:none">{{fcCount}}</span></div>
+          <div style="margin-top:8px">
           <div style="font-size:11.5px;color:#B5B2A6;line-height:1.6;word-break:keep-all">영상을 보며 따라 하는 곳이에요. 제목을 누르면 펼쳐지고, ▶ 시각 단추를 누르면 그 장면부터 여기서 바로 재생돼요.</div>
           <sc-for list="{{fcRows}}" as="fc" hint-placeholder-count="3">
             <div style="border-top:1px solid #EDEBE4;margin-top:8px">
@@ -977,7 +979,7 @@ html{color-scheme:light}
               </div></sc-if>
             </div>
           </sc-for>
-          </div></sc-if>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -1734,7 +1736,7 @@ class Component extends DCLogic {
     {name:'연어회',amt:100,unit:'g',kcal:207,c:0,p:20,f:13,meal:'저녁'},
     {name:'퀘스트 프로틴바',amt:1,unit:'개',kcal:200,c:21,p:20,f:9,meal:'간식'},
     {name:'이너뷰티',amt:1,unit:'개',kcal:10,c:2,p:0,f:0,meal:'아침'}];
-  /* 🙂 얼굴운동 — 트레이너 탭의 칸 하나 (2026-12-12 사장님 「얼굴운동 카테고리 만들어서 추가 · 다이어트 노트의 얼굴운동은 삭제」 → 「다이어트 페이지에다 넣어줘」).
+  /* 🙂 얼굴운동 — 아래 탭바의 따로 탭(tab:'face', isFace) (2026-12-12 사장님 「얼굴운동 카테고리 만들어서 추가 · 다이어트 노트의 얼굴운동은 삭제」 → 「다이어트 페이지에다 넣어줘」 → 「그 페이지에 따로 얼굴운동 카테고리」).
      영상 정리 틀(전역 2-실행-화면.md §10): 채널·날짜·길이·제목 → 페이지 안 재생 → 어디에 쓰나 → 준비물 → 따라 하기(▶ 시각 단추) → 주의 → 출처.
      글은 영상 말소리·설명글·화면 글자를 옮긴 것이다. 영상에 없는 숫자는 쓰지 않는다. at = 초. sh = 쇼츠(세로). */
   FACEV=[
@@ -1772,7 +1774,7 @@ class Component extends DCLogic {
      src:'바로우맘(페이스요가 지도자) · 유튜브 쇼츠 2025-10-20 · 말소리 없음 — 화면 글자를 정리(요약)'}];
   /* 트레이너 노트 — 메인 · 레시피 두 구분. 화면 글자라 한글이다.
      k: '메인' | '레시피'. 새 이야기는 맨 위에 날짜 내림차순으로 넣는다.
-     얼굴운동은 노트에서 빠져 트레이너 탭의 「🙂 얼굴운동」 칸(FACEV)으로 갔다 (2026-12-12 사장님). */
+     얼굴운동은 노트에서 빠져 아래 탭바의 「🙂 얼굴운동」 탭(FACEV)으로 갔다 (2026-12-12 사장님). */
   TNOTES=[
     {d:'2026-09-10',k:'메인',t:'다이어트 방법은 하나가 아니다 — 이번 주 모드를 고른다',
      b:'같은 방법을 사철 밀어붙이면 어느 주에는 반드시 어긋난다. 생리전에는 물이 차고, 근력을 시작하면 근육과 글리코겐으로 눈금이 오른다. 그때 「덜 먹기」로 답하면 굶기가 된다.\n\n그래서 모드를 다섯으로 나눴다. 🔥 극적 감량 · 🍽 식단 감량 · 🩸 생리·부종 · 💪 근력 · 🪞 유지.\n\n모드가 바꾸는 것은 협상 가능한 다이얼뿐이다 — 주 페이스, 탄수, 지방, 물, 그리고 말하는 법. 절대선 다섯(식사창 10~18시, 하한 1,200, 단백질 100g, 첫 끼 지방, 물 2L)은 어느 모드에서도 안 바뀐다.\n\n모드는 앱이 혼자 바꾸지 않는다. 지난 7일 몸 상태·식단·운동을 보고 트레이너와 이야기해서 정한다.'},
@@ -2876,7 +2878,7 @@ class Component extends DCLogic {
   isWide(){try{return typeof window!=='undefined'&&!!window.matchMedia&&window.matchMedia('(min-width:1024px)').matches}catch(_){return false}}
   watchWide(){try{if(typeof window==='undefined'||!window.matchMedia)return;const m=window.matchMedia('(min-width:1024px)');this._mq=m;this._onMq=e=>this.setState({wide:e.matches});m.addEventListener?m.addEventListener('change',this._onMq):m.addListener(this._onMq);if(m.matches!==this.state.wide)this.setState({wide:m.matches})}catch(_){}}
   componentWillUnmount(){try{const m=this._mq;if(m&&this._onMq)m.removeEventListener?m.removeEventListener('change',this._onMq):m.removeListener(this._onMq)}catch(_){}}
-  scrollPane(k){const L={home:'\uD648',log:'\uAE30\uB85D',jr:'\uD2B8\uB808\uC774\uB108',cal:'\uB2EC\uB825',feed:'\uD53C\uB4DC'}[k];if(!L||typeof document==='undefined')return;setTimeout(()=>{try{const el=document.querySelector('.dash>[data-screen-label="'+L+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}},0)}
+  scrollPane(k){const L={home:'\uD648',log:'\uAE30\uB85D',jr:'\uD2B8\uB808\uC774\uB108',cal:'\uB2EC\uB825',feed:'\uD53C\uB4DC',face:'\uC5BC\uAD74\uC6B4\uB3D9'}[k];if(!L||typeof document==='undefined')return;setTimeout(()=>{try{const el=document.querySelector('.dash>[data-screen-label="'+L+'"]');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}},0)}
   componentDidMount(){this.watchWide();
     this._doc={};
     window.FamilyStore.start({seed:()=>({}),onRemote:doc=>{this._doc=doc;this.adopt(doc.diet)}}).then(async doc=>{
@@ -3434,7 +3436,6 @@ class Component extends DCLogic {
       tfDgOpen:!!(S.tOpen||{}).Dg,tfDgChev:(S.tOpen||{}).Dg?'▲':'▼',tfDgTap:()=>this.tfTog('Dg'),
       tfJlOpen:!!(S.tOpen||{}).Jl,tfJlChev:(S.tOpen||{}).Jl?'▲':'▼',tfJlTap:()=>this.tfTog('Jl'),
       tfNtOpen:!!(S.tOpen||{}).Nt,tfNtChev:(S.tOpen||{}).Nt?'▲':'▼',tfNtTap:()=>this.tfTog('Nt'),
-      tfFcOpen:!!(S.tOpen||{}).Fc,tfFcChev:(S.tOpen||{}).Fc?'▲':'▼',tfFcTap:()=>this.tfTog('Fc'),
       /* 🙂 얼굴운동 — 표지를 누르거나 ▶ 시각을 누르면 그 자리에서 재생(youtube-nocookie, start=초) */
       fcCount:this.FACEV.length+'개',
       fcRows:this.FACEV.map((f,i)=>{const op=S.fcOpen===i,pl=!!(S.faceV&&S.faceV.i===i);const mm=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
@@ -3515,7 +3516,7 @@ class Component extends DCLogic {
       phaseChips:this.PHASES.map(p=>({t:p.e+' '+p.t,pick:()=>this.applyPhase(p.k),
         bg:(phNow&&phNow.k===p.k)?th.cardBg:'transparent',color:(phNow&&phNow.k===p.k)?th.accent:'#8B887C',
         shadow:(phNow&&phNow.k===p.k)?'0 1px 4px rgba(0,0,0,.12)':'none'})),
-      isHome:S.tab==='home',isLog:S.tab==='log',isFeed:S.tab==='feed',isSet:S.tab==='set',isCal:S.tab==='cal',isJournal:S.tab==='jr',
+      isHome:S.tab==='home',isLog:S.tab==='log',isFeed:S.tab==='feed',isSet:S.tab==='set',isCal:S.tab==='cal',isJournal:S.tab==='jr',isFace:S.tab==='face',
       shellCls:S.wide?(S.tab==='set'?'wide wide-set':'wide'):'',
       calLabel:cy+'년 '+cmn+'월',calCells,
       shotHead,shotSub,shotRows,shotDropText,shotDropSub,shotDropLabel,shotPickOn,
@@ -3660,8 +3661,8 @@ class Component extends DCLogic {
       cInput:S.cInput,onCInput:e=>this.setState({cInput:e.target.value}),
       onCKey:e=>{if(e.key==='Enter'&&pmv.onSend)pmv.onSend()},
       toastOn:!!S.toastMsg,toastMsg:S.toastMsg,
-      tabCols:6-HIDE_TABS.length,
-      tabs:[{k:'home',path:'M4.5 11.2 12 4.8l7.5 6.4M6.5 10v8a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-8',label:'홈'},{k:'log',path:'M5.5 18.5l.9-3.6L16.6 4.7a2 2 0 0 1 2.8 2.8L9.2 17.7l-3.7.8z',label:'기록'},{k:'jr',path:'M6.5 4.5h9A1.5 1.5 0 0 1 17 6v13.5l-3-2-3 2-3-2-2.5 1.7V6a1.5 1.5 0 0 1 1.5-1.5zM9.5 9h5M9.5 12.5h3.5',label:'트레이너'},{k:'cal',path:'M4.5 8.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3zM4.5 10.5h15M8.5 3.5v3M15.5 3.5v3M8.5 14h.01M12 14h.01M15.5 14h.01',label:'달력'},{k:'feed',path:'M4.5 7.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3zM5 15.5l3.5-3 3.5 3 3-2.5 4 3M9 8.5h.01',label:'피드'},{k:'set',path:'M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM12 3.6v1.9M12 18.5v1.9M3.6 12h1.9M18.5 12h1.9M6.1 6.1l1.3 1.3M16.6 16.6l1.3 1.3M17.9 6.1l-1.3 1.3M7.4 16.6l-1.3 1.3',label:'설정'}].filter(t=>!HIDE_TABS.includes(t.k))
+      tabCols:7-HIDE_TABS.length,
+      tabs:[{k:'home',path:'M4.5 11.2 12 4.8l7.5 6.4M6.5 10v8a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-8',label:'홈'},{k:'log',path:'M5.5 18.5l.9-3.6L16.6 4.7a2 2 0 0 1 2.8 2.8L9.2 17.7l-3.7.8z',label:'기록'},{k:'jr',path:'M6.5 4.5h9A1.5 1.5 0 0 1 17 6v13.5l-3-2-3 2-3-2-2.5 1.7V6a1.5 1.5 0 0 1 1.5-1.5zM9.5 9h5M9.5 12.5h3.5',label:'트레이너'},{k:'face',path:'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM8.6 14.2c.9 1.3 2 1.9 3.4 1.9s2.5-.6 3.4-1.9M9.2 9.8h.01M14.8 9.8h.01',label:'얼굴운동'},{k:'cal',path:'M4.5 8.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3zM4.5 10.5h15M8.5 3.5v3M15.5 3.5v3M8.5 14h.01M12 14h.01M15.5 14h.01',label:'달력'},{k:'feed',path:'M4.5 7.5a3 3 0 0 1 3-3h9a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3zM5 15.5l3.5-3 3.5 3 3-2.5 4 3M9 8.5h.01',label:'피드'},{k:'set',path:'M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM12 3.6v1.9M12 18.5v1.9M3.6 12h1.9M18.5 12h1.9M6.1 6.1l1.3 1.3M16.6 16.6l1.3 1.3M17.9 6.1l-1.3 1.3M7.4 16.6l-1.3 1.3',label:'설정'}].filter(t=>!HIDE_TABS.includes(t.k))
         .map(t=>({path:t.path,label:t.label,go:()=>{this.setState({tab:t.k});if(this.state.wide&&t.k!=='set')this.scrollPane(t.k)},color:S.tab===t.k?th.accent:'#B5B2A6',sw:S.tab===t.k?2.4:2})),
       ...pmv};
   }
