@@ -937,7 +937,7 @@ html{color-scheme:light}
         <div style="background:{{cardBg}};border:1px solid {{cardBorder}};border-radius:{{radL}};padding:16px 18px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0"><span style="font-size:13px;font-weight:700;color:#8B887C">🙂 얼굴운동</span><span style="font-size:12px;font-weight:800;color:{{accent}};flex:none">{{fcCount}}</span></div>
           <div style="margin-top:8px">
-          <div style="font-size:11.5px;color:#B5B2A6;line-height:1.6;word-break:keep-all">영상을 보며 따라 하는 곳이에요. 제목을 누르면 펼쳐지고, ▶ 시각 단추를 누르면 그 장면부터 여기서 바로 재생돼요.</div>
+          <div style="font-size:11.5px;color:#B5B2A6;line-height:1.6;word-break:keep-all">영상을 보며 따라 하는 곳이에요. 제목을 누르면 펼쳐지고, ▶ 시각 단추를 누르면 그 장면부터 여기서 바로 재생돼요. 「유튜브 앱에서 보기」를 누르면 유튜브 앱에 로그인한 아이디로 봐요 — 아이디는 유튜브 앱 오른쪽 아래 내 사진(「나」)을 눌러 계정 전환에서 골라요.</div>
           <sc-for list="{{fcRows}}" as="fc" hint-placeholder-count="3">
             <div style="border-top:1px solid #EDEBE4;margin-top:8px">
               <button onClick="{{fc.toggle}}" style="width:100%;border:0;background:none;cursor:pointer;text-align:left;display:flex;align-items:center;gap:9px;padding:10px 0;min-height:44px;font:inherit;color:inherit">
@@ -956,6 +956,7 @@ html{color-scheme:light}
                     </button>
                   </sc-if>
                 </div>
+                <a href="{{fc.app}}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0 0 10px;border:1px solid #F3C9C6;background:#fff;color:#C2362F;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none">{{fc.appLabel}}</a>
                 <div style="font-size:12.5px;color:#4A4840;line-height:1.7;background:{{chipBg}};border-radius:10px;padding:9px 11px;margin-bottom:6px;word-break:keep-all;overflow-wrap:break-word"><b>어디에 쓰나</b> · {{fc.use}}</div>
                 <div style="font-size:12.5px;color:#5C594E;line-height:1.7;padding:0 2px 4px;word-break:keep-all;overflow-wrap:break-word"><b>준비물</b> · {{fc.mat}}</div>
                 <sc-for list="{{fc.steps}}" as="st" hint-placeholder-count="4">
@@ -3443,7 +3444,9 @@ class Component extends DCLogic {
           toggle:()=>this.setState({fcOpen:op?-1:i,faceV:null}),
           ratio:f.sh?'9 / 16':'16 / 9',maxW:f.sh?'300px':'100%',playing:pl,cover:!pl,
           thumb:'https://i.ytimg.com/vi/'+f.id+'/hqdefault.jpg',
-          src:pl?('https://www.youtube-nocookie.com/embed/'+f.id+'?start='+S.faceV.s+'&autoplay=1&playsinline=1&rel=0&n='+S.faceV.n):'',
+          src:pl?('https://www.youtube.com/embed/'+f.id+'?start='+S.faceV.s+'&autoplay=1&playsinline=1&rel=0&n='+S.faceV.n):'',
+          /* 유튜브 앱에서 보기 — 앱에 로그인한 아이디로 본다(페이지 안 창은 아이디를 못 고른다, 2026-12-12 사장님 「그 영상을 보는 아이디 설정」) */
+          app:'https://www.youtube.com/watch?v='+f.id+(pl&&S.faceV.s>0?'&t='+S.faceV.s+'s':''),appLabel:'▶ 유튜브 앱에서 보기'+(pl&&S.faceV.s>0?' ('+mm(S.faceV.s)+'부터)':'')+' · 내 아이디로',
           play:()=>this.facePlay(i,0),use:f.use,mat:f.mat,from:f.src,
           steps:f.st.map((x,j)=>({no:j+1,w:x.w,h:x.h,n:x.n||'',hasN:!!x.n,at:x.at.map(t=>({l:mm(t),go:()=>this.facePlay(i,t)}))})),
           care:f.care.map(t=>({t}))}}),
